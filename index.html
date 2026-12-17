@@ -37,6 +37,8 @@
         <p class="tagline">
           按结果类型分组（顺序固定）；勾选要看的类型；组内按日期从新到旧。可搜标题。
         </p>
+        <p id="dataGeneratedAt" class="data-age"></p>
+        <div id="staleBanner" class="stale-banner" hidden role="status"></div>
       </div>
     </header>
 
@@ -45,6 +47,7 @@
         <h2 id="controls-heading" class="sr-only">筛选与搜索</h2>
         <fieldset class="filter-fieldset">
           <legend class="filter-legend">结果类型（多选）</legend>
+          <label class="research-log-toggle" for="researchLogToggle"><input type="checkbox" id="researchLogToggle" /> <span>研究日志 / 显示 no-op</span></label>
           <div id="outcomeFilters" class="filter-chips" role="group" aria-label="结果类型筛选"></div>
           <div class="filter-actions">
             <button type="button" class="filter-action-btn" id="filterAll">全选</button>

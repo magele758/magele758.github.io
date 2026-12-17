@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  var cfg = {"slug":"audiobook","displayName":"Audiobook Studio","hookText":"想把古籍 PDF 与万字深度研习长文转成通勤随时听的播客？试试本地 Index-TTS 高拟真有声书工具 Audiobook","ctaLabel":"Try Audiobook Studio ($29) →","href":"https://opc.example.com/audiobook?utm_source=bazi-ziwei-learning\u0026utm_medium=banner\u0026utm_campaign=lm_bazi_ziwei_learning\u0026utm_content=audiobook","position":"bottom","storageKey":"opc_lm_dismissed_audiobook_lm_bazi_ziwei_learning"};
+  var cfg = {"slug":"audiobook","displayName":"Audiobook Studio","hookText":"想把古籍 PDF 与万字深度研习长文转成通勤随时听的播客？试试本地 Index-TTS 高拟真有声书工具 Audiobook","ctaLabel":"查看 Audiobook Studio →","href":"https://magele758.github.io/products/audiobook/","position":"bottom","storageKey":"opc_lm_dismissed_audiobook_lm_bazi_ziwei_learning"};
   if (typeof document === "undefined") return;
   try {
     if (window.sessionStorage && window.sessionStorage.getItem(cfg.storageKey) === "1") {

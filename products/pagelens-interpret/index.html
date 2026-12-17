@@ -181,6 +181,33 @@
     border-radius: 5px;
     font-size: 0.86em;
   }
+  .product-facts {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+  .product-facts th,
+  .product-facts td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .product-facts th {
+    font-weight: 600;
+    width: 11rem;
+    color: var(--text);
+  }
+  .product-facts a {
+    color: #c7d2fe;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .product-facts a:hover { color: #e0e7ff; }
+  span[role="note"].btn { cursor: default; }
+  span[role="note"].btn:hover { transform: none; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
 </style>
 </head>
 <body>
@@ -208,10 +235,8 @@
       <h1>PageLens Interpret — 视频实时同声传译、纯享中文音频与后台配音预处理队列 Chrome 扩展</h1>
       <p class="outcome">一键开启浏览器内实时中文同声传译与纯享中文音轨，支持后台队列批量预处理配音，像听母语播客一样刷完硬核外语视频。</p>
       <div class="cta-group">
-        <a class="btn btn-primary js-utm-link" href="https://checkout.opc.example.com/pagelens-interpret?tier=pro_buyout">
-          一次买断 Pro ($29)
-        </a>
-        <a class="btn btn-secondary js-utm-link" href="https://github.com/opc-example/pagelens-interpret">
+        <span class="btn btn-secondary" role="note">尚未商业上架</span>
+        <a class="btn btn-secondary js-utm-link" href="https://github.com/magele758/pagelens-interpret">
           GitHub / Docs
         </a>
         <a class="btn btn-secondary" href="#waitlist">
@@ -259,6 +284,7 @@
 
     <section id="pricing">
       <h2>Transparent, Indie-Friendly Pricing</h2>
+      <p class="section-lead">下列价目仅为草案展示；当前尚未商业上架，没有可用的结账入口。</p>
       <p class="section-lead">Start free immediately. Paid Pro tiers verify offline using cryptographic <strong>Ed25519</strong> public-key signatures — no forced cloud account or recurring SaaS trap.</p>
       <div class="grid-3">
         
@@ -274,7 +300,7 @@
 <li>原声闪避与双语时间轴对照</li>
 <li>100% 本地配置存储，零遥测追踪</li>
         </ul>
-        <a class="btn btn-secondary js-utm-link" href="https://github.com/opc-example/pagelens-interpret">
+        <a class="btn btn-secondary js-utm-link" href="https://github.com/magele758/pagelens-interpret">
           免费安装扩展
         </a>
       </article>
@@ -291,9 +317,7 @@
 <li>支持导出中文配音音频与时间轴字幕</li>
 <li>Ed25519 离线签名授权码，年内全版本更新</li>
         </ul>
-        <a class="btn btn-secondary js-utm-link" href="https://checkout.opc.example.com/pagelens-interpret?tier=pro_yearly">
-          订阅 Pro 年付 ($19/yr)
-        </a>
+        <span class="btn btn-secondary" role="note">尚未商业上架</span>
       </article>
 
       <article class="card card-highlight">
@@ -308,9 +332,7 @@
 <li>Ed25519 非对称离线授权校验，断网或无中心服务器仍可永久验签激活</li>
 <li>最多 3 台个人设备离线激活与优先工单支持</li>
         </ul>
-        <a class="btn btn-primary js-utm-link" href="https://checkout.opc.example.com/pagelens-interpret?tier=pro_buyout">
-          一次买断 Pro ($29)
-        </a>
+        <span class="btn btn-secondary" role="note">尚未商业上架</span>
       </article>
       </div>
     </section>
@@ -361,18 +383,32 @@
       </div>
     </section>
 
+    <section id="product-facts" aria-labelledby="product-facts-title">
+      <h2 id="product-facts-title">产品事实</h2>
+      <table class="product-facts">
+        <tbody>
+          <tr><th scope="row">仓库 URL</th><td><a href="https://github.com/magele758/pagelens-interpret">https://github.com/magele758/pagelens-interpret</a></td></tr>
+          <tr><th scope="row">许可证 / 定价状态</th><td>开源（Apache-2.0） / 尚未商业上架</td></tr>
+          <tr><th scope="row">隐私页</th><td><a href="./privacy.html">隐私政策</a></td></tr>
+          <tr><th scope="row">条款页</th><td><a href="./terms.html">使用条款</a></td></tr>
+          <tr><th scope="row">退款说明</th><td><a href="./refund.html">退款说明</a></td></tr>
+          <tr><th scope="row">最后人工核对日期</th><td><time datetime="2026-12-18">2026-12-18</time></td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="waitlist">
       <div class="waitlist-box">
         <h2>Get Release Drops &amp; Workflow Templates</h2>
         <p style="color: var(--text-muted); margin-top: 6px;">
-          Join the privacy-safe waitlist (emails are SHA-256 hashed with masked storage by default) to receive the Day-0 Quick-Start &amp; Day-3 Power Tips sequence.
+          尚未开放名单，当前不收集邮箱。
         </p>
-        <form id="waitlist-form" action="/api/v1/waitlist/join" method="POST">
+        <form id="waitlist-form">
           <input type="hidden" name="product" value="PageLens" />
           <input type="hidden" name="channel" value="" />
           <input type="hidden" name="campaign" value="" />
           <div class="form-row">
-            <input class="input" type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
+            <input class="input" type="email" name="email" placeholder="email" required aria-label="Email address" />
             <input class="input" type="text" name="note" placeholder="Optional: your #1 use case" aria-label="Use case note" />
             <button class="btn btn-primary" type="submit">Join Waitlist</button>
           </div>
@@ -385,13 +421,13 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>OPC Studio</strong> · Contact: <a href="mailto:support@example.com">support@example.com</a>
+        <strong>OPC Studio</strong> · Contact: <a href="https://github.com/magele758/pagelens-interpret/issues">暂无公开支持邮箱</a>
       </div>
       <div class="footer-links">
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./refund.html">Refund Policy</a>
-        <a href="https://opc.example.com/pagelens-interpret/changelog">Changelog</a>
+        <a href="https://github.com/magele758/pagelens-interpret">源码仓库</a>
       </div>
     </div>
   </footer>
@@ -420,35 +456,14 @@
       var form = document.getElementById("waitlist-form");
       var statusEl = document.getElementById("waitlist-status");
       if (form && statusEl) {
-        form.addEventListener("submit", function(ev) {
-          ev.preventDefault();
-          var fd = new FormData(form);
-          var payload = {
-            email: String(fd.get("email") || ""),
-            product: cfg.product,
-            channel: src || String(fd.get("channel") || "direct"),
-            campaign: camp || String(fd.get("campaign") || ""),
-            note: String(fd.get("note") || "")
-          };
-          statusEl.textContent = "Submitting...";
-          fetch((cfg.apiBase || "") + "/api/v1/waitlist/join", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          })
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-              if (data && data.ok) {
-                statusEl.textContent = "You are on the list (" + data.waitlist.emailMasked + ")! D0 Welcome & D3 Tips queued.";
-                form.reset();
-              } else {
-                statusEl.textContent = (data && data.error) ? String(data.error) : "Submission failed.";
-              }
-            })
-            .catch(function() {
-              statusEl.textContent = "Network unavailable in offline preview.";
-            });
-        });
+        if (cfg.apiBase === "") {
+          statusEl.textContent = "尚未开放名单";
+          var submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          form.addEventListener("submit", function(ev) {
+            ev.preventDefault();
+          });
+        }
       }
     })();
   </script>
