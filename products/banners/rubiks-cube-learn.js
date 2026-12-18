@@ -1,6 +1,6 @@
 (function() {
   "use strict";
-  var cfg = {"slug":"pagelens-interpret","displayName":"PageLens Interpret","hookText":"正在刷外语速拧魔方大神视频或海外公开课？用 PageLens Interpret 一键开启浏览器实时中文同传与纯享配音","ctaLabel":"Try PageLens Interpret ($29 buyout) →","href":"https://opc.example.com/pagelens-interpret?utm_source=rubiks-cube-learn\u0026utm_medium=banner\u0026utm_campaign=lm_rubiks_cube_learn\u0026utm_content=pagelens-interpret","position":"bottom","storageKey":"opc_lm_dismissed_pagelens-interpret_lm_rubiks_cube_learn"};
+  var cfg = {"slug":"pagelens-interpret","displayName":"PageLens Interpret","hookText":"正在刷外语速拧魔方大神视频或海外公开课？用 PageLens Interpret 一键开启浏览器实时中文同传与纯享配音","ctaLabel":"查看 PageLens Interpret →","href":"https://magele758.github.io/products/pagelens-interpret/","position":"bottom","storageKey":"opc_lm_dismissed_pagelens-interpret_lm_rubiks_cube_learn"};
   if (typeof document === "undefined") return;
   try {
     if (window.sessionStorage && window.sessionStorage.getItem(cfg.storageKey) === "1") {

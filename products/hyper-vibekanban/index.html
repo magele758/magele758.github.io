@@ -181,6 +181,37 @@
     border-radius: 5px;
     font-size: 0.86em;
   }
+  .product-facts {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .product-facts th,
+  .product-facts td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .product-facts tr:last-child th,
+  .product-facts tr:last-child td { border-bottom: none; }
+  .product-facts th {
+    width: 12em;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .product-facts td { color: var(--text); word-break: break-word; }
+  span.btn[role="note"] { cursor: default; }
+  span.btn[role="note"]:hover { transform: none; background: rgba(255, 255, 255, 0.05); }
+  @media (max-width: 640px) {
+    .product-facts th { white-space: normal; width: 34%; }
+  }
 </style>
 </head>
 <body>
@@ -208,10 +239,8 @@
       <h1>Hyper VibeKanban — 本机多 Coding Agent 并行看板、Worktree 工厂与手机远程控制中心</h1>
       <p class="outcome">把每张需求卡片自动映射为独立 Git Worktree，在本机看板并行编排多个 Coding Agent，并通过端到端受控手机控制中心随时审批、审阅 Diff 与一键收口。</p>
       <div class="cta-group">
-        <a class="btn btn-primary js-utm-link" href="https://checkout.opc.example.com/hyper-vibekanban?tier=remote_pro">
-          开通 Remote Pro ($49/yr)
-        </a>
-        <a class="btn btn-secondary js-utm-link" href="https://github.com/opc-example/hyper-vibekanban">
+        <span class="btn btn-secondary" role="note">尚未商业上架</span>
+        <a class="btn btn-secondary js-utm-link" href="https://github.com/magele758/hyper-vibekanban">
           GitHub / Docs
         </a>
         <a class="btn btn-secondary" href="#waitlist">
@@ -259,6 +288,7 @@
 
     <section id="pricing">
       <h2>Transparent, Indie-Friendly Pricing</h2>
+      <p class="section-lead">下列价目仅为草案展示；当前尚未商业上架，没有可用的结账入口。</p>
       <p class="section-lead">Start free immediately. Paid Pro tiers verify offline using cryptographic <strong>Ed25519</strong> public-key signatures — no forced cloud account or recurring SaaS trap.</p>
       <div class="grid-3">
         
@@ -274,7 +304,7 @@
 <li>局域网/本机浏览器全功能访问</li>
 <li>Apache-2.0 开源核心，支持任意 CLI Coding Agent</li>
         </ul>
-        <a class="btn btn-secondary js-utm-link" href="https://github.com/opc-example/hyper-vibekanban">
+        <a class="btn btn-secondary js-utm-link" href="https://github.com/magele758/hyper-vibekanban">
           免费自托管部署
         </a>
       </article>
@@ -291,9 +321,7 @@
 <li>多开发机工作区聚合视图与跨仓库编排模板</li>
 <li>端到端加密通道 + Ed25519 授权验签，核心代码永不托管至第三方云</li>
         </ul>
-        <a class="btn btn-primary js-utm-link" href="https://checkout.opc.example.com/hyper-vibekanban?tier=remote_pro">
-          开通 Remote Pro ($49/yr)
-        </a>
+        <span class="btn btn-secondary" role="note">尚未商业上架</span>
       </article>
       </div>
     </section>
@@ -311,18 +339,32 @@
       </div>
     </section>
 
+    <section id="product-facts" aria-labelledby="product-facts-title">
+      <h2 id="product-facts-title">产品事实</h2>
+      <table class="product-facts">
+        <tbody>
+          <tr><th scope="row">仓库 URL</th><td><a href="https://github.com/magele758/hyper-vibekanban">https://github.com/magele758/hyper-vibekanban</a></td></tr>
+          <tr><th scope="row">许可证 / 定价状态</th><td>开源（Apache-2.0） / 尚未商业上架</td></tr>
+          <tr><th scope="row">隐私页</th><td><a href="./privacy.html">隐私政策</a></td></tr>
+          <tr><th scope="row">条款页</th><td><a href="./terms.html">使用条款</a></td></tr>
+          <tr><th scope="row">退款说明</th><td><a href="./refund.html">退款说明</a></td></tr>
+          <tr><th scope="row">最后人工核对日期</th><td><time datetime="2026-12-18">2026-12-18</time></td></tr>
+        </tbody>
+      </table>
+    </section>
+
     <section id="waitlist">
       <div class="waitlist-box">
         <h2>Get Release Drops &amp; Workflow Templates</h2>
         <p style="color: var(--text-muted); margin-top: 6px;">
-          Join the privacy-safe waitlist (emails are SHA-256 hashed with masked storage by default) to receive the Day-0 Quick-Start &amp; Day-3 Power Tips sequence.
+          尚未开放名单，当前不收集邮箱。
         </p>
-        <form id="waitlist-form" action="/api/v1/waitlist/join" method="POST">
+        <form id="waitlist-form">
           <input type="hidden" name="product" value="hyper-vibekanban" />
           <input type="hidden" name="channel" value="" />
           <input type="hidden" name="campaign" value="" />
           <div class="form-row">
-            <input class="input" type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
+            <input class="input" type="email" name="email" placeholder="email" required aria-label="Email address" />
             <input class="input" type="text" name="note" placeholder="Optional: your #1 use case" aria-label="Use case note" />
             <button class="btn btn-primary" type="submit">Join Waitlist</button>
           </div>
@@ -335,13 +377,13 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>OPC Studio</strong> · Contact: <a href="mailto:support@example.com">support@example.com</a>
+        <strong>OPC Studio</strong> · <a href="https://github.com/magele758/hyper-vibekanban/issues">暂无公开支持邮箱，请通过 GitHub Issues 联系</a>
       </div>
       <div class="footer-links">
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
         <a href="./refund.html">Refund Policy</a>
-        <a href="https://opc.example.com/hyper-vibekanban/changelog">Changelog</a>
+        <a href="https://github.com/magele758/hyper-vibekanban">源码仓库</a>
       </div>
     </div>
   </footer>
@@ -369,35 +411,12 @@
 
       var form = document.getElementById("waitlist-form");
       var statusEl = document.getElementById("waitlist-status");
-      if (form && statusEl) {
+      if (form && statusEl && cfg.apiBase === "") {
+        statusEl.textContent = "尚未开放名单";
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
         form.addEventListener("submit", function(ev) {
           ev.preventDefault();
-          var fd = new FormData(form);
-          var payload = {
-            email: String(fd.get("email") || ""),
-            product: cfg.product,
-            channel: src || String(fd.get("channel") || "direct"),
-            campaign: camp || String(fd.get("campaign") || ""),
-            note: String(fd.get("note") || "")
-          };
-          statusEl.textContent = "Submitting...";
-          fetch((cfg.apiBase || "") + "/api/v1/waitlist/join", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          })
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-              if (data && data.ok) {
-                statusEl.textContent = "You are on the list (" + data.waitlist.emailMasked + ")! D0 Welcome & D3 Tips queued.";
-                form.reset();
-              } else {
-                statusEl.textContent = (data && data.error) ? String(data.error) : "Submission failed.";
-              }
-            })
-            .catch(function() {
-              statusEl.textContent = "Network unavailable in offline preview.";
-            });
         });
       }
     })();
